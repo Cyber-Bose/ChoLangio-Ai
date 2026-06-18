@@ -16,6 +16,8 @@ function Sparkline({ data }: { data: { date: string; score: number }[] }) {
     )
   }
 
+
+
   const benchmarkScore = 20
 
   const benchmarkY =
@@ -101,11 +103,25 @@ function Sparkline({ data }: { data: { date: string; score: number }[] }) {
   )
 }
 
-export function HistoryPage() {
-  
+interface PatientData {
+  patientName: string
+  age: number
+  sex: string
+  riskScore: number
+  date: string
+}
 
-const [latestPatient, setLatestPatient] = useState(null)
-const [trend, setTrend] = useState([])
+export function HistoryPage() {
+
+
+
+
+
+  const [latestPatient, setLatestPatient] =
+  useState<PatientData | null>(null)
+  const [trend, setTrend] = useState<
+  { date: string; score: number }[]
+>([])
 
 useEffect(() => {
   const patient = JSON.parse(
@@ -134,12 +150,11 @@ const timeline =
           color:
             'text-red-400 bg-red-900/20 border-red-900/40',
           title: 'Risk Assessment Completed',
-          desc: `Risk Score: ${latestPatient.riskScore}`,
-          date: latestPatient.date
+          desc: `Risk Score: ${latestPatient?.riskScore ?? 0}`,
+          date: latestPatient?.date ?? ''
         }
       ]
     : []
-
 
   const latest =
   trend.length > 0

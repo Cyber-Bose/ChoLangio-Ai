@@ -78,39 +78,31 @@ ${conversation}
 Assistant:
 `;
 
-let response;
+let response
 
 for (let attempt = 1; attempt <= 3; attempt++) {
   try {
     response = await ai.models.generateContent({
       model: process.env.AI_MODEL || "gemini-2.0-flash",
       contents: prompt,
-      config: {
-        temperature: 0.3,
-        topP: 0.8,
-      },
-    });
+    })
 
-    break;
-  } catch (error: any) {
-    if (attempt === 3) throw error;
-
-    console.log(
-      `Gemini retry ${attempt}/3`
-    );
-
-    await new Promise((resolve) =>
-      setTimeout(resolve, 2000 * attempt)
-    );
+    break
+  } catch (error) {
+    console.error(error)
   }
 }
 
+if (!response) {
+  throw new Error(
+    "No response received from Gemini"
+  )
+}
 
-    const cleanText = (response.text ?? "")
+const cleanText = (response.text ?? "")
   .replace(/^```html\s*/i, "")
   .replace(/^```\s*/i, "")
   .replace(/\s*```$/i, "")
-  .trim();
 
 return {
   text: cleanText,
